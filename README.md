@@ -59,7 +59,7 @@ python -B check.py
 - [OpenAI 的计数算法，第 2 节](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/build/main_full_version.tex#L540-L1021)给出分组、测量和插值的构造。[附录 D](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/build/quantitative-contraction.tex)另用递归张量收缩。分组插值的下界不能直接套到该附录。
 - [Dias 与 Lima，预印本第 5 至 9 节](https://arxiv.org/pdf/2611.00517v1)定义了子句乘积模型，并给出树宽与路径上的代价下界。
 - [Chuhang Ding，定理 1、推论 2 和定理 3](https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint/blob/729e222ec28aca86428dca73c0aa345d9d988d79/reconstruction-studies/papers/paper_polynomial_recovery.tex#L266-L393)已使用主子式、随机限制和各组行列数之差，推得上述 $n^{2/3}$ 指数。这里将其作为已有结果复推。Ding 的[另一篇手稿](https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint/blob/b0e5a51b41714475d5a4bef18e943c335a31e4c4/root-separation/paper/root_separation.tex#L305-L350)还研究了诱导匹配和局部乘积的秩，具体假设在各篇中对照说明。
-- [Marcus、Spielman 与 Srivastava](https://arxiv.org/abs/1304.4132)给出无限族三正则二分 Ramanujan 图。令 $A$ 为邻接矩阵，$f=\mathbf{1}_B-\lvert B\rvert\mathbf{1}/N$。当 $\lvert B\rvert\le N/2$ 时，$\lvert\partial B\rvert=f^\top(3I-A)f\ge(3-2\sqrt{2})\lVert f\rVert^2\ge(3-2\sqrt{2})\lvert B\rvert/2$。这保证了笔记所需的常数边扩张。
+- [Marcus、Spielman 与 Srivastava](https://arxiv.org/abs/1304.4132)给出无限族三正则二分 Ramanujan 图。令 $A$ 为邻接矩阵， $f=\mathbf{1}_B-\lvert B\rvert\mathbf{1}/N$。当 $\lvert B\rvert\le N/2$ 时， $\lvert\partial B\rvert=f^\top(3I-A)f\ge(3-2\sqrt{2})\lVert f\rVert^2\ge(3-2\sqrt{2})\lvert B\rvert/2$。这保证了笔记所需的常数边扩张。
 
 ## 贡献者
 
