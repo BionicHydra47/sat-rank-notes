@@ -1,14 +1,14 @@
 # 第四篇的 Lean 验证
 
-[主定理](../Overlap.lean#L17-L23) · [原文式（1）](../overlap.md#结论) · [实际定理输出](statement.txt) · [内核重放记录](kernel.txt) · [仓库首页](../README.md)
+[主定理](../Overlap.lean#L18-L24) · [原文式（1）](../overlap.md#结论) · [实际定理输出](statement.txt) · [内核重放记录](kernel.txt) · [仓库首页](../README.md)
 
 **已通过。** 2026 年 12 月 13 日，Lean 4.24.0 检查了第四篇的不等式、具体 3-CNF 模板及下表中的推论。检查适用于任意域、任意多个乘积项和任意重叠的局部读取范围。域上的值可以抵消，正确性只要求表达式非零当且仅当公式有解。
 
-**English.** `SatRank.overlap` is the fully expanded statement. It derives the bound from the actual satisfiability of the three-literal clauses. The proofs include the matching count, the sparse case, a sharp one-term witness and the finite read-occurrence inequality. The project was replayed using Lean's own kernel against imported dependencies. The other three notes, priority, and P versus NP are outside this verification.
+**English.** `SatRank.overlap` is the fully expanded statement. It derives the bound from the actual satisfiability of the three-literal clauses. The proofs include the matching count, the sparse case, a sharp one-term witness, the finite read-occurrence inequality and both asymptotic examples. The project was replayed using Lean's own kernel against imported dependencies. The other three notes, priority, and P versus NP are outside this verification.
 
 ## 读定理
 
-在 [Overlap.lean](../Overlap.lean#L17-L23) 中，外部输入 `z` 给出 $m$ 组、每组 $d$ 位的文字极性。`v` 是公式内部变量的赋值，两者各自量化。`correct` 要求同一个表达式对每个 `z` 都判对。令 $E_j$ 为第 $j$ 个乘积项中一起出现过的不同输入位对，主定理给出
+在 [Overlap.lean](../Overlap.lean#L18-L24) 中，外部输入 `z` 给出 $m$ 组、每组 $d$ 位的文字极性。`v` 是公式内部变量的赋值，两者各自量化。`correct` 要求同一个表达式对每个 `z` 都判对。令 $E_j$ 为第 $j$ 个乘积项中一起出现过的不同输入位对，主定理给出
 
 $$
 2^m \le \sum_{j=1}^T
@@ -30,6 +30,17 @@ $$
 | 式（1）、稀疏情形 $T\ge(4/3)^m$ 和宽度 $s\ge2$ 时的读取位次下界 | [Consequences.lean](../Overlap/Consequences.lean) 中的 `main_bound`、`many_terms`、`some_many_reads` |
 | 单项必须有平均度至少 $d-1$，组内两两检查达到等号 | [Sharp.lean](../Overlap/Sharp.lean) 中的 `one_term_lower`、`one_term_sharp` |
 | 直接使用子句语义与无向边数的总定理，以及首页九个开关的例子 | [Overlap.lean](../Overlap.lean) 中的 `overlap`、`nine_switches` |
+
+## 两组渐近下界
+
+设总位数 $N=md$，固定常数 $C>0$ 和自然数 $p$，允许 $T\le C N^p$。[`polynomial_root`](../Overlap/Asymptotics.lean#L14-L19) 证明，若 $m$ 趋于无穷且 $\log N/m\to 0$，那么对任何 $\varepsilon>0$，充分大时所有满足这个上界的正整数 $T$ 都满足 $1-\varepsilon<T^{-1/m}\le1$。下面的两组选参都已证明满足条件。定理中的 `∀ᶠ k in atTop` 表示存在一个阈值，所有超过阈值的 $k$ 都成立。对数取自然对数。
+
+- [正方形分组](../Overlap/Asymptotics.lean#L93-L98)取 $m=d=k$。若每个局部函数至多读 $s\ge2$ 位，则充分大时至少有一项满足 $L_j\ge N^{3/2}/(4(s-1))$。
+- [每组有指数多个输入位](../Overlap/Asymptotics.lean#L144-L150)取 $m=k^2$、$d=2^k$。对任意 $\varepsilon>0$，充分大时存在一项满足 $|E_j|\ge (1-\varepsilon)N(d-1)/2$。如果该项的每个局部函数至多读 $s\ge2$ 位，**同一项**还满足以下读取次数下界。
+
+$$
+L_j\ge \frac{(\log 2)^2}{4(s-1)} \frac{N^2}{(\log N)^2}.
+$$
 
 ## 复现
 
@@ -55,10 +66,10 @@ lake env lean --run .lake/packages/mathlib/Cache/Main.lean --repo=leanprover-com
 
 [Statement.lean](Statement.lean) 打印定理类型和若干公理依赖。[Audit.lean](../Audit.lean) 读取从 `Overlap` 可达的项目模块，将外部依赖单独导入新环境，再调用 `Lean.Environment.replay` 重放项目声明。发现项目自设公理、遗漏的目标、需要跳过的声明或白名单外的公理依赖时，脚本会报错退出。
 
-本次检查覆盖 10 个项目模块、192 个声明，包含 127 个定理声明，其中有 Lean 自动生成的辅助声明。脚本另列出 15 个具名目标。所有项目声明的公理依赖都在 `propext`、`Classical.choice`、`Quot.sound` 之内。未使用 `sorry`、`admit` 或 `native_decide`。
+本次检查覆盖 11 个项目模块、208 个声明，包含 143 个定理声明，其中有 Lean 自动生成的辅助声明。脚本另列出 18 个具名目标。所有项目声明的公理依赖都在 `propext`、`Classical.choice`、`Quot.sound` 之内。未使用 `sorry`、`admit` 或 `native_decide`。
 
 ## 结论的边界
 
 - 重放使用同一个 Lean 内核，外部依赖使用已编译的 Lean 和 Mathlib 模块。没有从源码重验整个 Mathlib，也没有用第二套独立内核。
-- 验证包括读取位次的有限参数不等式。原文最后两组渐近估计、程序运行时间的讨论和其余三篇笔记未单独形式化。
+- 验证包括读取位次的有限参数不等式和两组渐近估计。原文关于程序运行时间的讨论和其余三篇笔记未形式化。
 - 形式化验证给出从定义和假设到结论的机器检查。数学陈述与原意是否一致、结果是否已有先例，仍需要读者审阅。这里没有给出一般 3-SAT 时间下界。

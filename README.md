@@ -2,11 +2,11 @@
 
 [Lean 证明与复核](verification/README.md) · [重复读取](overlap.md) · [分组插值](interpolation.md) · [分组判定](decision.md) · [符号位](signs.md) · [复算脚本](check.py) · [贡献者](#贡献者)
 
-**第四篇的式（1）通过了 Lean 4.24.0 内核检查。** [查看主定理](Overlap.lean#L17-L23) · [查看公理依赖与重放记录](verification/kernel.txt)
+**第四篇的式（1）和两组渐近下界通过了 Lean 4.24.0 内核检查。** [查看主定理](Overlap.lean#L18-L24) · [查看渐近下界](Overlap/Asymptotics.lean) · [查看公理依赖与重放记录](verification/kernel.txt)
 
 这些笔记研究受限模型，未解决 P 与 NP 问题。形式化覆盖第四篇的核心不等式及若干推论，另外三篇仍是手写推导。笔记由 AI 辅助撰写，未经独立同行评审，不主张首创。
 
-> **English summary** · Four notes on rank bounds for restricted 3-SAT representations. The main example compares the number of product terms with the number of input pairs seen together by a local factor. The examples admit simple algorithms outside the models studied here. The notes make no claim to resolve P vs NP. Equation (1) in the fourth note has a [Lean proof](Overlap.lean) over an arbitrary field. See the [replay instructions](verification/README.md) for the exact scope and dependencies. The separate [finite checks](checks.txt) use only the Python standard library.
+> **English summary** · Four notes on rank bounds for restricted 3-SAT representations. The main example compares the number of product terms with the number of input pairs seen together by a local factor. The examples admit simple algorithms outside the models studied here. The notes make no claim to resolve P vs NP. Equation (1) in the fourth note has a [Lean proof](Overlap.lean) over an arbitrary field, including [both asymptotic examples](Overlap/Asymptotics.lean). See the [replay instructions](verification/README.md) for the exact scope and dependencies. The separate [finite checks](checks.txt) use only the Python standard library.
 
 ## 一个例子
 

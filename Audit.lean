@@ -14,7 +14,8 @@ private def targets : Array Name := #[
   `SatRank.CNF.fixed_template, `SatRank.CNF.satisfiable_iff,
   `SatRank.Term.degree_eq, `SatRank.integral_bound, `SatRank.main_bound,
   `SatRank.edge_bound, `SatRank.many_terms, `SatRank.one_term_lower,
-  `SatRank.one_term_sharp, `SatRank.some_many_reads, `SatRank.overlap, `SatRank.nine_switches]
+  `SatRank.one_term_sharp, `SatRank.some_many_reads, `SatRank.overlap, `SatRank.nine_switches,
+  `SatRank.polynomial_root, `SatRank.square_reads, `SatRank.wide_pairs_and_reads]
 
 private def deps (env : Environment) (n : Name) : Array Name :=
   let (_, state) := ((CollectAxioms.collect n).run env).run {}

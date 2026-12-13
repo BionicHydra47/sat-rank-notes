@@ -1,4 +1,5 @@
 import Overlap.Sharp
+import Overlap.Asymptotics
 
 /-!
 # Overlapping local factors on a three-literal SAT template

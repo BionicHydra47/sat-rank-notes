@@ -13,5 +13,8 @@ SatRank.one_term_sharp: #[propext, Quot.sound, Classical.choice]
 SatRank.some_many_reads: #[propext, Quot.sound, Classical.choice]
 SatRank.overlap: #[propext, Quot.sound, Classical.choice]
 SatRank.nine_switches: #[propext, Quot.sound, Classical.choice]
-Lean 4.24.0: 10 project modules, 192 declarations (127 theorem declarations).
-PASS: kernel replay, 15 named checks, all project dependencies within #[propext, Classical.choice, Quot.sound].
+SatRank.polynomial_root: #[propext, Classical.choice, Quot.sound]
+SatRank.square_reads: #[propext, Classical.choice, Quot.sound]
+SatRank.wide_pairs_and_reads: #[propext, Classical.choice, Quot.sound]
+Lean 4.24.0: 11 project modules, 208 declarations (143 theorem declarations).
+PASS: kernel replay, 18 named checks, all project dependencies within #[propext, Classical.choice, Quot.sound].

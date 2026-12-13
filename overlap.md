@@ -6,7 +6,7 @@
 
 **相关工作。** 把“每组至多一个”编码为子句时，使用了 [Sinz 的顺序计数器](https://www.carstensinz.de/papers/CP-2005.pdf#page=2)的一个变体。利用顶点覆盖分离行列输入的思路可对照 [Ding 第 7 节](https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint/blob/b0e5a51b41714475d5a4bef18e943c335a31e4c4/root-separation/paper/root_separation.tex#L650-L706)。这里对每组随机选出的有序位置对计数，用匹配总数得到平均度不等式。该具体不等式的首创性尚未确定。
 
-**形式化状态。** [主定理 `SatRank.overlap`](Overlap.lean#L17-L23) 从下文三文字子句的实际可满足性出发，对任意域和任意重叠的读取范围证明式（1）。[逐项对应表](verification/README.md)列出了已验证的推论。最后两组渐近估计仍为纸面推导。
+**形式化状态。** [主定理 `SatRank.overlap`](Overlap.lean#L18-L24) 从下文三文字子句的实际可满足性出发，对任意域和任意重叠的读取范围证明式（1）。[逐项对应表](verification/README.md)列出了已验证的推论，包括末尾[两组渐近下界](Overlap/Asymptotics.lean)。
 
 ## 结论
 
@@ -83,9 +83,9 @@ $$
  L_j\ \ge\ \frac{N(d-1)}{s-1}\left(2T^{-1/m}-1\right).
 $$
 
-例如取 $m=d$。只要 $T$ 至多为 $N$ 的固定次幂且 $s$ 为固定常数，至少一项需要 $\Omega(N^{3/2})$ 次输入位读取。这里统计的是写开后的表达式中的出现次数。
+例如取 $m=d$。只要 $T$ 至多为 $N$ 的固定次幂且 $s$ 为固定常数，至少一项需要 $\Omega(N^{3/2})$ 次输入位读取。[Lean 证明](Overlap/Asymptotics.lean#L93-L98)给出的具体下界是当 $m$ 充分大时，至少读取 $N^{3/2}/(4(s-1))$ 次。这里统计的是写开后的表达式中的出现次数。
 
-再取 $m=k^2$、 $d=2^k$，则 $N=k^2 2^k$。若 $T=\mathrm{poly}(N)$，则 $T^{-1/m}\to 1$，因而某项中至少要有 $(1-o(1))N(d-1)/2$ 个不同输入对曾被一起读取。固定局部函数宽度时，得到 $\Omega(N^2/\log^2 N)$ 的出现次数下界。
+再取 $m=k^2$、 $d=2^k$，则 $N=k^2 2^k$。若 $T=\mathrm{poly}(N)$，则 $T^{-1/m}\to 1$，因而某项中至少要有 $(1-o(1))N(d-1)/2$ 个不同输入对曾被一起读取。固定局部函数宽度时，得到 $\Omega(N^2/\log^2 N)$ 的出现次数下界。[Lean 证明](Overlap/Asymptotics.lean#L144-L150)对同一项同时给出这两个界。
 
 这个规模本身仍属多项式。事实上一个乘积就能判定
 

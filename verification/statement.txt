@@ -17,8 +17,34 @@ SatRank.some_many_reads.{u_1} {m d T : ℕ} {K : Type u_1} [Field K] {s : ℕ} (
   (terms : Fin T → SatRank.Term m d K) (ok : SatRank.Represents terms)
   (width : ∀ (j : Fin T) (k : Fin (terms j).arity), ((terms j).scope k).card ≤ s) :
   ∃ j, ↑m * ↑d * (↑d - 1) / (↑s - 1) * (2 * ↑T ^ (-(↑m)⁻¹) - 1) ≤ ↑(terms j).reads
+SatRank.polynomial_root {C ε : ℝ} {m : ℕ → ℕ} {N : ℕ → ℝ} (hm : Filter.Tendsto m Filter.atTop Filter.atTop)
+  (hN : ∀ᶠ (k : ℕ) in Filter.atTop, 0 < N k)
+  (hsmall : Filter.Tendsto (fun k => Real.log (N k) / ↑(m k)) Filter.atTop (nhds 0)) (p : ℕ) (hC : 0 < C) (hε : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, ∀ (T : ℕ), 0 < T → ↑T ≤ C * N k ^ p → 1 - ε < ↑T ^ (-(↑(m k))⁻¹) ∧ ↑T ^ (-(↑(m k))⁻¹) ≤ 1
+SatRank.square_reads.{u_1} {K : Type u_1} [Field K] {C : ℝ} (p : ℕ) (hC : 0 < C) {s : ℕ} (hs : 2 ≤ s) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (T : ℕ) (t : Fin T → SatRank.Term k k K),
+      SatRank.Represents t →
+        ↑T ≤ C * (↑k * ↑k) ^ p →
+          (∀ (j : Fin T) (i : Fin (t j).arity), ((t j).scope i).card ≤ s) →
+            ∃ j, (↑k * ↑k) ^ (3 / 2) / (4 * (↑s - 1)) ≤ ↑(t j).reads
+SatRank.wide_pairs_and_reads.{u_1} {K : Type u_1} [Field K] {C ε : ℝ} (p : ℕ) (hC : 0 < C) (hε : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (T : ℕ) (t : Fin T → SatRank.Term (k ^ 2) (2 ^ k) K),
+      have N := ↑k ^ 2 * 2 ^ k;
+      SatRank.Represents t →
+        ↑T ≤ C * N ^ p →
+          ∃ j,
+            (1 - ε) * N * (2 ^ k - 1) / 2 ≤ ↑(t j).edgeCount ∧
+              ∀ (s : ℕ),
+                2 ≤ s →
+                  (∀ (i : Fin (t j).arity), ((t j).scope i).card ≤ s) →
+                    Real.log 2 ^ 2 / (4 * (↑s - 1)) * (N ^ 2 / Real.log N ^ 2) ≤ ↑(t j).reads
 'SatRank.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SatRank.one_term_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SatRank.some_many_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SatRank.nine_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SatRank.CNF.satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.polynomial_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.square_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.wide_pairs_and_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
