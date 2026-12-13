@@ -1,0 +1,13 @@
+Python 3.12.2    python -B check.py    2026-12-13
+README example: 512 inputs, 64 YES, one-term product agrees.
+Pin comparison vs 3-CNF solution sets: 262,144 inputs, 512 YES.
+K3,3: alpha=5/3, 166 partitions x 512 orientations.
+Binomial moment estimate: d=0..256.
+Occurrence and subset sampling: 5 plans, 233,280 combinations.
+128 determinant polynomials at two points: 176 positive lower bounds, 107 counterexamples to omitting the rank correction.
+Majority orientation: 53 coordinate checks on uniform and perturbed labels.
+Cube 3-CNF: 256 sign inputs x 2048 assignments, 35 YES, all agree with the read-three product.
+Cube: 4096 edge markings, 19 induced matchings, 49 triangular restrictions, non-induced control rejected.
+Overlap template: 64 sign inputs x 32768 assignments, 16 YES, product agrees.
+Overlap bound: 32768 interaction graphs x 36 ordered samples, 20 equality cases for the matching-based bound, including two disjoint cliques.
+PASS (finite checks only)
