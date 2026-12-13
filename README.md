@@ -1,10 +1,12 @@
 # 3-SAT 受限模型中的秩下界
 
-[重复读取](overlap.md) · [分组插值](interpolation.md) · [分组判定](decision.md) · [符号位](signs.md) · [复算脚本](check.py) · [贡献者](#贡献者)
+[Lean 证明与复核](verification/README.md) · [重复读取](overlap.md) · [分组插值](interpolation.md) · [分组判定](decision.md) · [符号位](signs.md) · [复算脚本](check.py) · [贡献者](#贡献者)
 
-**研究笔记，2026 年 12 月 13 日。** 这里讨论几类特定算法和表达式。P 与 NP 的关系仍未由这些推导解决。笔记由 AI 辅助撰写，尚未经过独立同行评审或 Lean 形式化验证，不主张首创。
+**第四篇的式（1）通过了 Lean 4.24.0 内核检查。** [查看主定理](Overlap.lean#L17-L23) · [查看公理依赖与重放记录](verification/kernel.txt)
 
-> **English summary** · Four notes on rank bounds for restricted 3-SAT representations. The main example compares the number of product terms with the number of input pairs seen together by a local factor. The examples admit simple algorithms outside the models studied here. The notes make no claim to resolve P vs NP. The [finite checks](checks.txt) use only the Python standard library.
+这些笔记研究受限模型，未解决 P 与 NP 问题。形式化覆盖第四篇的核心不等式及若干推论，另外三篇仍是手写推导。笔记由 AI 辅助撰写，未经独立同行评审，不主张首创。
+
+> **English summary** · Four notes on rank bounds for restricted 3-SAT representations. The main example compares the number of product terms with the number of input pairs seen together by a local factor. The examples admit simple algorithms outside the models studied here. The notes make no claim to resolve P vs NP. Equation (1) in the fourth note has a [Lean proof](Overlap.lean) over an arbitrary field. See the [replay instructions](verification/README.md) for the exact scope and dependencies. The separate [finite checks](checks.txt) use only the Python standard library.
 
 ## 一个例子
 
@@ -40,6 +42,20 @@ $$
 
 ## 如何复算
 
+### Lean 证明
+
+使用仓库锁定的 Lean 和 Mathlib，在根目录运行
+
+~~~sh
+lake build
+lake env lean verification/Statement.lean
+lake env lean --run Audit.lean
+~~~
+
+首次构建需要下载依赖。[复核说明](verification/README.md)列出了缓存获取方式、定理对应关系和验证边界。
+
+### Python 有限检查
+
 安装 Python 3.10 或更高版本后，在仓库根目录运行
 
 ~~~sh
@@ -66,6 +82,6 @@ python -B check.py
 | 贡献者 | 分工 |
 |---|---|
 | [BionicHydra47](https://github.com/BionicHydra47) | 提出研究问题，发起查新与公开讨论，维护仓库 |
-| [OpenAI Codex](https://github.com/codex)（AI 助手） | 推导与撰稿，编写和运行有限检查，查找并对照已有文献 |
+| [OpenAI Codex](https://github.com/codex)（AI 助手） | 推导与撰稿，编写和运行 Lean 证明、审计脚本和 Python 检查，查找并对照已有文献 |
 
 署名说明本次工作中各自的贡献。文献作者的成果归原作者，AI 参与不代表 OpenAI 审核或认可了这些笔记。

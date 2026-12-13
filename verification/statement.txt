@@ -1,0 +1,24 @@
+theorem SatRank.overlap.{u_1} : ∀ {m d T : ℕ} {K : Type u_1} [inst : Field K],
+  2 ≤ d →
+    ∀ (t : Fin T → SatRank.Term m d K),
+      (∀ (z : Fin m × Fin d → Bool),
+          (∑ j, ∏ k, (t j).factor k fun p => z ↑p) ≠ 0 ↔
+            ∃ v, ∀ (s : SatRank.CNF.Slot m d), SatRank.CNF.Holds v (SatRank.CNF.clause z s)) →
+        2 ^ m ≤ ∑ j, (1 + 2 * ↑(t j).edgeCount / (↑m * ↑d) / (↑d - 1)) ^ m :=
+fun {m d T} {K} [Field K] hd t correct => SatRank.edge_bound hd t correct
+def SatRank.Represents.{u_1} : {m d T : ℕ} → {K : Type u_1} → [Field K] → (Fin T → SatRank.Term m d K) → Prop :=
+fun {m d T} {K} [Field K] terms => ∀ (z : SatRank.Input m d), ∑ j, (terms j).value z ≠ 0 ↔ SatRank.CNF.Satisfiable z
+def SatRank.Term.edge.{u_1} : {m d : ℕ} →
+  {K : Type u_1} → SatRank.Term m d K → SatRank.Pos m d → SatRank.Pos m d → Prop :=
+fun {m d} {K} t p q => p ≠ q ∧ ∃ k, p ∈ t.scope k ∧ q ∈ t.scope k
+def SatRank.Term.avgDegree.{u_2} : {m d : ℕ} → {F : Type u_2} → SatRank.Term m d F → ℝ :=
+fun {m d} {F} t => (∑ i, ↑(t.q i)) / (↑m * ↑d)
+SatRank.some_many_reads.{u_1} {m d T : ℕ} {K : Type u_1} [Field K] {s : ℕ} (hm : 0 < m) (hd : 2 ≤ d) (hs : 2 ≤ s)
+  (terms : Fin T → SatRank.Term m d K) (ok : SatRank.Represents terms)
+  (width : ∀ (j : Fin T) (k : Fin (terms j).arity), ((terms j).scope k).card ≤ s) :
+  ∃ j, ↑m * ↑d * (↑d - 1) / (↑s - 1) * (2 * ↑T ^ (-(↑m)⁻¹) - 1) ≤ ↑(terms j).reads
+'SatRank.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.one_term_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.some_many_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.nine_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatRank.CNF.satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,14 +1,16 @@
 # 允许任意重复读取的 3-SAT 表达式
 
-[返回目录](README.md) · [前一篇 · 符号位](signs.md) · [复算脚本](check.py)
+[返回目录](README.md) · [前一篇 · 符号位](signs.md) · [Python 检查](check.py) · [Lean 证明](Overlap.lean) · [内核重放](verification/README.md)
 
 每组开关至多打开一个。若允许同一输入位被多个局部函数读取，能否用很少的乘积项完成判定？下面用每项中曾被一起读取的输入对数描述这个问题。
 
 **相关工作。** 把“每组至多一个”编码为子句时，使用了 [Sinz 的顺序计数器](https://www.carstensinz.de/papers/CP-2005.pdf#page=2)的一个变体。利用顶点覆盖分离行列输入的思路可对照 [Ding 第 7 节](https://github.com/dch-and-Elara/some-research-inspired-by-openais-eth-preprint/blob/b0e5a51b41714475d5a4bef18e943c335a31e4c4/root-separation/paper/root_separation.tex#L650-L706)。这里对每组随机选出的有序位置对计数，用匹配总数得到平均度不等式。该具体不等式的首创性尚未确定。
 
+**形式化状态。** [主定理 `SatRank.overlap`](Overlap.lean#L17-L23) 从下文三文字子句的实际可满足性出发，对任意域和任意重叠的读取范围证明式（1）。[逐项对应表](verification/README.md)列出了已验证的推论。最后两组渐近估计仍为纸面推导。
+
 ## 结论
 
-取 $m$ 组输入，每组 $d\ge2$ 个比特，总计 $N=md$。存在一个只留下这 $N$ 个文字符号位可变、其余编码固定的 3-CNF 模板，有 $2N+3$ 个变量和 $4N-2m+7$ 个子句。对任意域上的表达式
+取 $m\ge 1$ 组输入，每组 $d\ge2$ 个比特，总计 $N=md$。存在一个只留下这 $N$ 个文字符号位可变、其余编码固定的 3-CNF 模板，有 $2N+3$ 个变量和 $4N-2m+7$ 个子句。对任意域上的表达式
 
 $$
  A(z)=\sum_{j=1}^T\prod_k f_{j,k}(z|_{B_{j,k}})

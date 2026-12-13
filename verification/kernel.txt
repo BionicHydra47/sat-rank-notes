@@ -1,0 +1,17 @@
+SatRank.CNF.size: #[propext, Quot.sound, Classical.choice]
+SatRank.CNF.distinct: #[propext, Quot.sound, Classical.choice]
+SatRank.CNF.input_sign: #[propext, Quot.sound]
+SatRank.CNF.fixed_template: #[propext, Quot.sound]
+SatRank.CNF.satisfiable_iff: #[propext, Quot.sound, Classical.choice]
+SatRank.Term.degree_eq: #[propext, Quot.sound, Classical.choice]
+SatRank.integral_bound: #[propext, Quot.sound, Classical.choice]
+SatRank.main_bound: #[propext, Quot.sound, Classical.choice]
+SatRank.edge_bound: #[propext, Quot.sound, Classical.choice]
+SatRank.many_terms: #[propext, Quot.sound, Classical.choice]
+SatRank.one_term_lower: #[propext, Quot.sound, Classical.choice]
+SatRank.one_term_sharp: #[propext, Quot.sound, Classical.choice]
+SatRank.some_many_reads: #[propext, Quot.sound, Classical.choice]
+SatRank.overlap: #[propext, Quot.sound, Classical.choice]
+SatRank.nine_switches: #[propext, Quot.sound, Classical.choice]
+Lean 4.24.0: 10 project modules, 192 declarations (127 theorem declarations).
+PASS: kernel replay, 15 named checks, all project dependencies within #[propext, Classical.choice, Quot.sound].
